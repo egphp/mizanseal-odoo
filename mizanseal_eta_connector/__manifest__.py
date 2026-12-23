@@ -18,7 +18,7 @@ Key Features:
 - Credit Note reference linking and strict `source_total` verification before approval.
 - Zero vendor lock-in: standard LGPL-3 open-source connector communicating over HTTPS TLS with your own MizanSeal API token.
 """,
-    "version": "18.0.1.0.0",
+    "version": "17.0.1.0.0",
     "category": "Accounting/Localizations/EDI",
     "author": "EGPHP — MizanSeal",
     "website": "https://mizanseal.com",
