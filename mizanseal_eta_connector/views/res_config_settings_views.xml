@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_mizanseal" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.mizanseal</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='account']" position="inside">
+                <block title="MizanSeal Egyptian ETA e-Invoice &amp; e-Receipt" name="mizanseal_eta_settings_block">
+                    <setting string="MizanSeal API Token" help="Paste your per-company Connect token (mzs_...) from MizanSeal Connect settings.">
+                        <field name="mizanseal_api_token" password="True"/>
+                    </setting>
+                    <setting string="MizanSeal Endpoint URL" help="HTTPS endpoint for staging invoices and verifying Egyptian Tax IDs.">
+                        <field name="mizanseal_endpoint_url"/>
+                    </setting>
+                    <setting string="Auto-Stage Posted Invoices" help="Automatically stage every posted customer invoice or credit note to MizanSeal.">
+                        <field name="mizanseal_auto_push"/>
+                    </setting>
+                    <setting string="Default B2C Document Kind" help="Choose whether B2C customer sales stage as e-Invoices or e-Receipts.">
+                        <field name="mizanseal_doc_kind"/>
+                    </setting>
+                    <setting string="Number Prefix" help="Optional prefix added before Odoo invoice numbers (e.g. ODOO-).">
+                        <field name="mizanseal_prefix"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

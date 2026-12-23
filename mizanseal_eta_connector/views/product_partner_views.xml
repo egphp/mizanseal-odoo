@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view_mizanseal" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.mizanseal</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='default_code']" position="after">
+                <field name="x_mizanseal_egs_code" placeholder="EG-123456789-ITEM01"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_form_mizanseal" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.mizanseal</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='vat']" position="after">
+                <button name="action_mizanseal_lookup_taxpayer"
+                        string="Verify ETA Tax ID"
+                        type="object"
+                        class="btn-link"/>
+                <field name="mizanseal_taxpayer_status" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
